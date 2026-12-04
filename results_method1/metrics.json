@@ -1,0 +1,44 @@
+{
+  "sample_rate": 8000,
+  "raw_format": "little-endian signed PCM32 / 2**31",
+  "duration_seconds": 30,
+  "window_seconds": 1,
+  "overlap": 0,
+  "seed": 42,
+  "split_unit": "structure + leak type + flow + noise; paired H1/H2 grouped",
+  "threshold_objective": "maximum calibration balanced accuracy; higher threshold wins ties",
+  "rms_threshold": 0.08575777058949846,
+  "equivalent_energy_threshold": 58.83516173184838,
+  "results": {
+    "calibration": {
+      "n": 2400,
+      "tn": 132,
+      "fp": 348,
+      "fn": 349,
+      "tp": 1571,
+      "accuracy": 0.7095833333333333,
+      "recall": 0.8182291666666667,
+      "specificity": 0.275,
+      "false_positive_rate": 0.725,
+      "precision": 0.8186555497655029,
+      "f1": 0.8184423026829903,
+      "balanced_accuracy": 0.5466145833333333,
+      "roc_auc": 0.5393109809027778
+    },
+    "test": {
+      "n": 1200,
+      "tn": 142,
+      "fp": 98,
+      "fn": 155,
+      "tp": 805,
+      "accuracy": 0.7891666666666667,
+      "recall": 0.8385416666666666,
+      "specificity": 0.5916666666666667,
+      "false_positive_rate": 0.4083333333333333,
+      "precision": 0.8914728682170543,
+      "f1": 0.8641975308641975,
+      "balanced_accuracy": 0.7151041666666667,
+      "roc_auc": 0.7343185763888889
+    }
+  }
+}
