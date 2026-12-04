@@ -1,0 +1,59 @@
+{
+  "sample_rate": 8000,
+  "duration_seconds": 30,
+  "window_seconds": 1,
+  "split_source": "D:\\Code\\WeiruoXinhao\\results_method1\\manifest.csv",
+  "denoising": "sym3 level 4, MAD universal soft threshold",
+  "scattering": {
+    "library": "kymatio 0.3.0 numpy",
+    "J": 6,
+    "Q": [
+      1,
+      1
+    ],
+    "T": 80,
+    "max_order": 2,
+    "feature_count": 25,
+    "transform": "discard order 0; mean over time of log(max(S,1e-12))"
+  },
+  "implementation_note": "Python adaptation, not exact MATLAB replication; T=80 samples is 0.01 seconds at 8 kHz.",
+  "selection": "5-fold StratifiedGroupKFold within calibration only; maximize balanced accuracy; scaler fitted within each fold; SVM decision threshold 0",
+  "best_params": {
+    "svc__C": 1000,
+    "svc__class_weight": null,
+    "svc__gamma": "scale"
+  },
+  "best_cv_balanced_accuracy": 0.7308730158730159,
+  "results": {
+    "calibration": {
+      "n": 2400,
+      "tn": 389,
+      "fp": 91,
+      "fn": 10,
+      "tp": 1910,
+      "accuracy": 0.9579166666666666,
+      "recall": 0.9947916666666666,
+      "specificity": 0.8104166666666667,
+      "false_positive_rate": 0.18958333333333333,
+      "precision": 0.9545227386306847,
+      "f1": 0.9742412649834226,
+      "balanced_accuracy": 0.9026041666666667,
+      "roc_auc": 0.981953125
+    },
+    "test": {
+      "n": 1200,
+      "tn": 167,
+      "fp": 73,
+      "fn": 39,
+      "tp": 921,
+      "accuracy": 0.9066666666666666,
+      "recall": 0.959375,
+      "specificity": 0.6958333333333333,
+      "false_positive_rate": 0.30416666666666664,
+      "precision": 0.9265593561368209,
+      "f1": 0.9426816786079836,
+      "balanced_accuracy": 0.8276041666666667,
+      "roc_auc": 0.9317795138888888
+    }
+  }
+}
