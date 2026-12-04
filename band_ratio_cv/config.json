@@ -1,0 +1,30 @@
+{
+  "scope": "calibration RAW only; no test signals or test results read",
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "grouping": "structure + leak type + flow + noise; paired H1/H2 never split",
+  "strata": "architecture + binary label at group level",
+  "band_edges_hz": [
+    0,
+    15,
+    30,
+    60,
+    125,
+    250,
+    500,
+    1000,
+    2000,
+    4000
+  ],
+  "candidates": 45,
+  "ratio_directions": [
+    1,
+    -1
+  ],
+  "rms_direction": ">=, identical to original baseline",
+  "selection": "maximize pooled inner OOF balanced accuracy; tie uses first predefined candidate",
+  "threshold": "training-only maximum balanced accuracy, ties prefer larger signed threshold",
+  "psd": "Welch 4096 samples, overlap 2048, 8000Hz; sum bins within disjoint bands",
+  "primary_metric": "window OOF balanced accuracy; equal 30 windows per file",
+  "note": "No final deployment model fitted. Outer results are development diagnostics, not untouched test performance."
+}
